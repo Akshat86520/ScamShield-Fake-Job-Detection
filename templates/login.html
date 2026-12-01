@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield | Secure Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND VIDEO -->
+
+    <video autoplay muted loop playsinline class="video-background">
+        <source src="{{ url_for('static', filename='videos/security.mp4') }}" type="video/mp4">
+    </video>
+
+    <!-- DARK OVERLAY -->
+
+    <div class="overlay"></div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <main class="container">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <section class="brand-section">
+
+            <div class="brand">
+
+                <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo" alt="ScamShield Logo">
+
+                <span>SCAMSHIELD</span>
+
+            </div>
+
+            <div class="brand-content">
+
+                <span class="eyebrow">
+                    INTELLIGENT JOB SECURITY
+                </span>
+
+                <h1>
+                    Your Career.<br>
+                    Your Future.<br>
+                    <span>Your Security.</span>
+                </h1>
+
+                <p>
+                    Stay one step ahead of recruitment fraud.
+                    Analyze suspicious job opportunities with
+                    intelligent NLP and machine learning.
+                </p>
+
+                <div class="protection-info">
+
+                    <div class="protection-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+                        <strong>Smart Job Protection</strong>
+                        <small>Make informed decisions before you apply.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                © 2026 SCAMSHIELD. ALL RIGHTS RESERVED.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <div class="login-header">
+
+                    <div class="login-icon">
+                        <span>🛡️</span>
+                    </div>
+
+                    <span class="welcome-label">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>Sign In</h2>
+
+                    <p>
+                        Access your ScamShield account to continue.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form action="/login" method="POST">
+
+                    <div class="input-group">
+
+                        <label for="username">Username</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">♙</span>
+
+                            <input type="text" id="username" name="username" placeholder="Enter your username"
+                                autocomplete="username" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">♙</span>
+
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                autocomplete="current-password" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="login-btn">
+
+                        SIGN IN
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="login-divider">
+                    <span>NEW TO SCAMSHIELD?</span>
+                </div>
+
+
+                <a href="/signup" class="register-link">
+                    Create an account <span>→</span>
+                </a>
+
+
+                <div class="security-note">
+
+                    <span>🔒</span>
+
+                    <p>
+                        Your account information is protected.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

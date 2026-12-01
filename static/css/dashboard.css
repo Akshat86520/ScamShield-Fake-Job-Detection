@@ -1,0 +1,606 @@
+/* =========================================
+   SCAMSHIELD - PREMIUM DASHBOARD DESIGN
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1a;
+    --sidebar: #0d1527;
+    --card: #111c32;
+    --card-hover: #17243c;
+    --primary: #5b8cff;
+    --primary-light: #7aa5ff;
+    --text: #f1f5ff;
+    --muted: #8d9bb5;
+    --border: rgba(255, 255, 255, 0.07);
+    --green: #27d9a0;
+    --red: #ff647c;
+    --orange: #ffb454;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Montserrat', sans-serif;
+    background:
+        radial-gradient(ellipse at 75% 0%, rgba(55, 91, 180, 0.13), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 32px 20px;
+    background: rgba(13, 21, 39, 0.94);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 42px;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(91, 140, 255, 0.35));
+}
+
+.brand h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #ffffff, #79a5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 15px 17px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.sidebar nav a span {
+    font-size: 21px;
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar nav a:hover {
+    background: rgba(91, 140, 255, 0.10);
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar nav a.active {
+    background: linear-gradient(110deg,
+            rgba(91, 140, 255, 0.23),
+            rgba(91, 140, 255, 0.07));
+    color: #82aaff;
+    border: 1px solid rgba(91, 140, 255, 0.19);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar nav a.logout {
+    margin-top: 35px;
+    color: #ff7889;
+}
+
+.sidebar nav a.logout:hover {
+    background: rgba(255, 100, 124, 0.10);
+    border-color: rgba(255, 100, 124, 0.15);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 260px;
+    padding: 35px 48px;
+    max-width: 1700px;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 17px 10px 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.035);
+    border-radius: 14px;
+}
+
+.user-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #477cf5, #815cf4);
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 4px 15px rgba(91, 140, 255, 0.25);
+}
+
+.user strong {
+    font-size: 13px;
+    display: block;
+}
+
+.user small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* =========================================
+   WELCOME CARD
+========================================= */
+
+.welcome-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 245px;
+    padding: 42px 45px;
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 85% 50%, rgba(119, 153, 255, 0.30), transparent 25%),
+        linear-gradient(115deg, #193d82 0%, #244b9d 45%, #382d80 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 45px rgba(18, 48, 112, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-card::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    right: 8%;
+    top: -150px;
+}
+
+.welcome-card::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    right: 12%;
+    bottom: -150px;
+}
+
+.welcome-text {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.welcome-text h2 {
+    font-size: clamp(23px, 2.4vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 14px;
+}
+
+.welcome-text p {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 520px;
+    margin-bottom: 25px;
+}
+
+.analyze-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #18366f;
+    background: white;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.analyze-btn:hover {
+    transform: translateY(-3px);
+    background: #e8efff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+}
+
+.shield-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 95px;
+    margin-right: 45px;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+    animation: floatShield 4s ease-in-out infinite;
+}
+
+@keyframes floatShield {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* =========================================
+   STATISTICS - FOUR CARDS
+========================================= */
+
+.stats {
+    display: grid;
+
+    /* Four cards on larger screens */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+    margin: 32px 0 42px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 27px 24px;
+    min-height: 125px;
+    background: linear-gradient(145deg, #14213a, #101a2d);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    background: var(--card-hover);
+    border-color: rgba(91, 140, 255, 0.28);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(91, 140, 255, 0.14);
+    border: 1px solid rgba(91, 140, 255, 0.16);
+    border-radius: 15px;
+    font-size: 24px;
+}
+
+.stat-card h3 {
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    letter-spacing: -1px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* HIGH RISK - RED */
+
+.stat-card.danger .stat-icon {
+    background: rgba(255, 100, 124, 0.12);
+    border-color: rgba(255, 100, 124, 0.18);
+}
+
+.stat-card.danger h3 {
+    color: var(--red);
+}
+
+/* LOW RISK - GREEN */
+
+.stat-card.safe .stat-icon {
+    background: rgba(39, 217, 160, 0.12);
+    border-color: rgba(39, 217, 160, 0.18);
+}
+
+.stat-card.safe h3 {
+    color: var(--green);
+}
+
+/* MEDIUM RISK - ORANGE */
+
+.stat-card.medium .stat-icon {
+    background: rgba(255, 180, 84, 0.12);
+    border-color: rgba(255, 180, 84, 0.20);
+}
+
+.stat-card.medium h3 {
+    color: var(--orange);
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.how-section {
+    margin-top: 10px;
+}
+
+.how-section>h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    letter-spacing: -0.4px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.step {
+    position: relative;
+    padding: 27px 24px;
+    background: linear-gradient(145deg, #131f36, #10192a);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    transition: all 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    border-color: rgba(91, 140, 255, 0.35);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.step-number {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #477cf5, #765cf0);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(91, 140, 255, 0.2);
+}
+
+.step h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #293b5e;
+    border-radius: 10px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Medium desktops and smaller laptops */
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .stats,
+    .steps {
+        gap: 14px;
+    }
+
+    /* Two cards per row at this width */
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card {
+        padding: 20px 15px;
+        gap: 12px;
+    }
+
+    .shield-icon {
+        margin-right: 15px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 25px 10px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 5px 0 35px;
+    }
+
+    .brand h2 {
+        display: none;
+    }
+
+    .sidebar nav a {
+        justify-content: center;
+        padding: 15px 5px;
+        font-size: 0;
+    }
+
+    .sidebar nav a span {
+        font-size: 23px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 550px) {
+
+    .main-content {
+        padding: 24px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .user {
+        padding: 7px;
+    }
+
+    .user-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .user>div:last-child {
+        display: none;
+    }
+
+    .welcome-card {
+        padding: 28px 22px;
+        min-height: 230px;
+    }
+
+    .welcome-text h2 {
+        font-size: 23px;
+    }
+
+    .welcome-text p {
+        font-size: 12px;
+    }
+
+    .shield-icon {
+        display: none;
+    }
+
+    /* One card per row on mobile */
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin: 23px 0 32px;
+    }
+
+    .stat-card {
+        min-height: 100px;
+    }
+
+    .how-section>h2 {
+        font-size: 19px;
+    }
+}   

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield | Analysis Result</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="ScamShield Logo">
+
+            <h2>SCAMSHIELD</h2>
+
+        </div>
+
+        <nav>
+
+            <a href="/dashboard">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/analyze" class="active">
+                <span>⌕</span>
+                Analyze Job
+            </a>
+
+            <a href="/history">
+                <span>◷</span>
+                History
+            </a>
+
+            <a href="/logout" class="logout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            AI Protection Active
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+                    Dashboard / Analyze Job / <span>Result</span>
+                </div>
+
+                <h1>Analysis Result</h1>
+
+                <p>Review the findings from your submitted job posting.</p>
+
+            </div>
+
+            <div class="security-badge">
+                🛡️ ScamShield Analysis
+            </div>
+
+        </header>
+
+
+        <!-- RESULT BANNER -->
+
+        <section class="result-banner
+            {% if risk_level == 'LOW RISK' %}low-result
+            {% elif risk_level == 'MEDIUM RISK' %}medium-result
+            {% else %}high-result{% endif %}">
+
+            <div class="result-main">
+
+                <div class="result-icon">
+
+                    {% if risk_level == 'LOW RISK' %}
+                    ✓
+                    {% elif risk_level == 'MEDIUM RISK' %}
+                    !
+                    {% else %}
+                    ⚠
+                    {% endif %}
+
+                </div>
+
+                <div class="result-text">
+
+                    <span class="result-label">ANALYSIS COMPLETED</span>
+
+                    <h2>{{ risk_level }}</h2>
+
+                    <p>{{ risk_description }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="result-status">
+
+                <span class="status-indicator"></span>
+                ANALYSIS COMPLETE
+
+            </div>
+
+        </section>
+
+
+        <!-- METRICS -->
+
+        <section class="metrics-grid">
+
+            <!-- FAKE JOB PROBABILITY -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>FAKE JOB PROBABILITY</span>
+                    <span class="metric-icon blue">◉</span>
+                </div>
+
+                <h3>{{ fake_probability }}</h3>
+
+                <p>Estimated probability of classifying this posting as fake</p>
+
+            </div>
+
+
+            <!-- RISK LEVEL -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+
+                    <span>DETECTION STATUS</span>
+
+                    <span class="metric-icon
+                        {% if risk_level == 'LOW RISK' %}green
+                        {% elif risk_level == 'MEDIUM RISK' %}orange
+                        {% else %}red{% endif %}">◆</span>
+
+                </div>
+
+                <h3 class="
+                    {% if risk_level == 'LOW RISK' %}green-text
+                    {% elif risk_level == 'MEDIUM RISK' %}orange-text
+                    {% else %}red-text{% endif %}">
+
+                    {{ risk_level }}
+
+                </h3>
+
+                <p>Risk classification result</p>
+
+            </div>
+
+
+            <!-- ANALYSIS ENGINE -->
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span>ANALYSIS ENGINE</span>
+                    <span class="metric-icon purple">✦</span>
+                </div>
+
+                <h3>NLP + ML</h3>
+
+                <p>TF-IDF and calibrated classification model</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROBABILITY SECTION -->
+
+        <section class="confidence-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Fake Job Probability</h2>
+                    <p>Estimated probability assigned to the Fake Job class.</p>
+                </div>
+
+                <span class="confidence-value">
+                    {{ fake_probability }}
+                </span>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div class="progress-bar
+                    {% if risk_level == 'LOW RISK' %}low-bar
+                    {% elif risk_level == 'MEDIUM RISK' %}medium-bar
+                    {% else %}high-bar{% endif %}" style="width: {{ fake_probability|replace('%', '')|float }}%;">
+
+                </div>
+
+            </div>
+
+            <p class="confidence-note">
+
+                This percentage is the model's estimated fake-job probability,
+                not a guarantee that the posting is genuine or fraudulent.
+                Always verify the employer independently.
+
+            </p>
+
+        </section>
+
+
+        <!-- RISK EXPLANATION -->
+
+        <section class="reasons-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Why Was This Result Generated?</h2>
+                    <p>Risk assessment based on the model's prediction.</p>
+                </div>
+
+            </div>
+
+            <div class="reasons-list">
+
+                <div class="reason-item">
+
+                    <span>ⓘ</span>
+
+                    <p>{{ risk_description }}</p>
+
+                </div>
+
+                <div class="reason-item">
+
+                    <span>ⓘ</span>
+
+                    <p>
+                        LOW RISK does not mean guaranteed safe.
+                        HIGH RISK does not independently prove fraud.
+                        Verify the employer before sharing money or sensitive information.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- JOB DESCRIPTION -->
+
+        <section class="job-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Submitted Job Description</h2>
+                    <p>Original text submitted for analysis.</p>
+                </div>
+
+                <span class="document-icon">▤</span>
+
+            </div>
+
+            <!-- SUSPICIOUS PHRASES WARNING -->
+
+            {% if detected_phrases %}
+
+            <div class="suspicious-warning">
+
+                <div class="warning-heading">
+                    <span>⚠</span>
+                    <strong>Potentially Suspicious Phrases Detected</strong>
+                </div>
+
+                <div class="phrase-list">
+
+                    {% for phrase in detected_phrases %}
+
+                    <span class="phrase-tag">
+                        {{ phrase }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <p>
+                    These phrases may indicate recruitment risks.
+                    They are warning indicators, not proof of fraud.
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <div class="safe-message">
+                ✓ No phrases from our current warning list were detected.
+            </div>
+
+            {% endif %}
+
+            <!-- FORMATTED JOB DESCRIPTION -->
+
+            <div class="job-description">
+                {{ job_description_html | safe }}
+            </div>
+
+        </section>
+
+
+        <!-- ACTIONS -->
+
+        <div class="actions">
+
+            <a href="/analyze" class="primary-btn">
+                + ANALYZE ANOTHER JOB
+            </a>
+
+            <a href="/history" class="secondary-btn">
+                VIEW HISTORY
+            </a>
+
+            <a href="/dashboard" class="secondary-btn">
+                BACK TO DASHBOARD
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <span>SCAMSHIELD</span>
+
+            <p>Stay Alert. Apply Smart. Stay Protected.</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

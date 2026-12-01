@@ -1,0 +1,51 @@
+/* =========================================
+   SIGNUP PAGE ADDITIONS
+========================================= */
+
+.signup-card {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.signup-card .login-header {
+    margin-bottom: 27px;
+}
+
+.signup-card .login-icon {
+    background: linear-gradient(135deg,
+            rgba(91, 140, 255, 0.24),
+            rgba(132, 91, 255, 0.18));
+}
+
+.signup-card .input-group {
+    margin-bottom: 18px;
+}
+
+.signup-card .login-btn {
+    margin-top: 12px;
+}
+
+/* Signup form entrance animation */
+
+.signup-card {
+    animation: fadeUp 0.9s ease;
+}
+
+/* Mobile signup adjustments */
+
+@media(max-width: 750px) {
+
+    .signup-card {
+        max-width: 500px;
+        padding: 30px 23px;
+    }
+
+}
+
+@media(max-width: 450px) {
+
+    .signup-card {
+        padding: 27px 18px;
+    }
+
+}

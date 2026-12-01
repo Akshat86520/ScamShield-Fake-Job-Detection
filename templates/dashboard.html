@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield | Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="ScamShield Logo">
+
+            <h2>SCAMSHIELD</h2>
+
+        </div>
+
+        <nav>
+
+            <a href="/dashboard" class="active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/analyze">
+                <span>⌕</span>
+                Analyze Job
+            </a>
+
+            <a href="/history">
+                <span>◷</span>
+                History
+            </a>
+
+            <a href="/logout" class="logout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    AI-Powered Fake Job Detection
+                </p>
+
+            </div>
+
+            <div class="user">
+
+                <div class="user-icon">
+                    {{ username[0]|upper if username else 'U' }}
+                </div>
+
+                <div>
+
+                    <strong>Welcome</strong>
+
+                    <small>
+                        {{ username if username else 'ScamShield User' }}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= WELCOME CARD ================= -->
+
+        <section class="welcome-card">
+
+            <div class="welcome-text">
+
+                <h2>
+                    Protect Yourself From Job Scams
+                </h2>
+
+                <p>
+                    Analyze suspicious job postings using ScamShield's
+                    AI-powered fake job detection system.
+                </p>
+
+                <a href="/analyze" class="analyze-btn">
+                    ANALYZE A JOB
+                </a>
+
+            </div>
+
+            <div class="shield-icon">
+                🛡️
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats">
+
+            <!-- Total Jobs Analyzed -->
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <div>
+                    <h3>{{ total_analyses }}</h3>
+                    <p>Jobs Analyzed</p>
+                </div>
+
+            </div>
+
+
+            <!-- LOW RISK -->
+            <div class="stat-card safe">
+
+                <div class="stat-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h3>{{ low_risk_jobs }}</h3>
+                    <p>Low Risk Jobs</p>
+                </div>
+
+            </div>
+
+
+            <!-- MEDIUM RISK -->
+            <div class="stat-card medium">
+
+                <div class="stat-icon">
+                    !
+                </div>
+
+                <div>
+                    <h3>{{ medium_risk_jobs }}</h3>
+                    <p>Medium Risk Jobs</p>
+                </div>
+
+            </div>
+
+
+            <!-- HIGH RISK -->
+            <div class="stat-card danger">
+
+                <div class="stat-icon">
+                    ⚠️
+                </div>
+
+                <div>
+                    <h3>{{ high_risk_jobs }}</h3>
+                    <p>High Risk Jobs</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how-section">
+
+            <h2>
+                How ScamShield Works
+            </h2>
+
+            <div class="steps">
+
+
+                <!-- STEP 1 -->
+
+                <div class="step">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <h3>
+                        Enter Job Details
+                    </h3>
+
+                    <p>
+                        Paste the complete job description you want to check.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="step">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <h3>
+                        AI Analysis
+                    </h3>
+
+                    <p>
+                        Our NLP model analyzes the job posting
+                        using TF-IDF and machine learning.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <h3>
+                        Get Risk Assessment
+                    </h3>
+
+                    <p>
+                        Receive a LOW, MEDIUM, or HIGH risk classification
+                        based on the estimated fake-job probability.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="page-footer">
+
+            <span>SCAMSHIELD</span>
+
+            <p>Stay Alert. Apply Smart. Stay Protected.</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

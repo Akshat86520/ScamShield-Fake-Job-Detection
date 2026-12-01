@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield | Analysis History</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- History CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="ScamShield Logo">
+            <h2>SCAMSHIELD</h2>
+        </div>
+
+        <nav>
+            <a href="/dashboard">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/analyze">
+                <span>⌕</span>
+                Analyze Job
+            </a>
+
+            <a href="/history" class="active">
+                <span>◷</span>
+                History
+            </a>
+
+            <a href="/logout" class="logout">
+                <span>↪</span>
+                Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Analysis Workspace
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Dashboard / <span>History</span>
+                </div>
+
+                <h1>Analysis History</h1>
+
+                <p>
+                    Track and review your previously analyzed job postings.
+                </p>
+            </div>
+
+            <a href="/analyze" class="new-analysis-btn">
+                <span>+</span>
+                NEW ANALYSIS
+            </a>
+
+        </header>
+
+
+        <!-- ================= HISTORY BANNER ================= -->
+
+        <section class="history-banner">
+
+            <div>
+                <span class="eyebrow">
+                    YOUR SECURITY ACTIVITY
+                </span>
+
+                <h2>Your Analysis Records</h2>
+
+                <p>
+                    Every job you analyze is recorded here,
+                    allowing you to review your previous security checks.
+                </p>
+            </div>
+
+            <div class="history-banner-icon">
+                ◷
+            </div>
+
+        </section>
+
+
+        <!-- ================= HISTORY SECTION ================= -->
+
+        <section class="history-section">
+
+            <!-- SECTION HEADING -->
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Previous Analyses</h2>
+
+                    <p>
+                        Review your job verification results below.
+                    </p>
+                </div>
+
+                {% if analyses %}
+                <span class="record-count">
+                    {{ analyses|length }} RECORDS
+                </span>
+                {% endif %}
+
+            </div>
+
+
+            <!-- ================= RECORDS AVAILABLE ================= -->
+
+            {% if analyses %}
+
+            <div class="history-list">
+
+                {% for analysis in analyses %}
+
+                {# Get fake-job probability from database #}
+                {% set probability = analysis[3]|float %}
+
+                {# Keep progress bar width between 0 and 100 #}
+                {% set probability_width = [[probability, 0]|max, 100]|min %}
+
+                {# Determine risk level using ScamShield thresholds #}
+                {% if probability < 20 %} {% set risk='LOW RISK' %} {% elif probability < 60 %} {% set
+                    risk='MEDIUM RISK' %} {% else %} {% set risk='HIGH RISK' %} {% endif %} <article
+                    class="history-card">
+
+                    <!-- CARD HEADER -->
+
+                    <div class="history-header">
+
+                        <div class="analysis-info">
+
+                            <span class="analysis-number">
+                                ANALYSIS #{{ analysis[0] }}
+                            </span>
+
+                            <!-- RISK VERDICT -->
+
+                            <h3 class="
+                                        {% if risk == 'LOW RISK' %}
+                                            low-risk
+                                        {% elif risk == 'MEDIUM RISK' %}
+                                            medium-risk
+                                        {% elif risk == 'HIGH RISK' %}
+                                            high-risk
+                                        {% else %}
+                                            unknown-risk
+                                        {% endif %}
+                                    ">
+
+                                {% if risk == 'LOW RISK' %}
+
+                                <span class="verdict-icon">✓</span>
+                                LOW RISK
+
+                                {% elif risk == 'MEDIUM RISK' %}
+
+                                <span class="verdict-icon">!</span>
+                                MEDIUM RISK
+
+                                {% elif risk == 'HIGH RISK' %}
+
+                                <span class="verdict-icon">⚠</span>
+                                HIGH RISK
+
+                                {% else %}
+
+                                <span class="verdict-icon">?</span>
+                                {{ analysis[2] }}
+
+                                {% endif %}
+
+                            </h3>
+
+                        </div>
+
+
+                        <!-- FAKE JOB PROBABILITY -->
+
+                        <div class="confidence">
+
+                            <span>FAKE JOB PROBABILITY</span>
+
+                            <strong>
+                                {{ "%.2f"|format(probability) }}%
+                            </strong>
+
+                            <div class="confidence-track">
+
+                                <div class="confidence-fill
+                                            {% if risk == 'LOW RISK' %}
+                                                low-fill
+                                            {% elif risk == 'MEDIUM RISK' %}
+                                                medium-fill
+                                            {% elif risk == 'HIGH RISK' %}
+                                                high-fill
+                                            {% else %}
+                                                unknown-fill
+                                            {% endif %}
+                                        " style="width: {{ probability_width }}%; ">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- JOB DESCRIPTION -->
+
+                    <div class="job-content">
+
+                        <div class="job-content-heading">
+                            <span>JOB DESCRIPTION</span>
+                        </div>
+
+                        <p>{{ analysis[1] }}</p>
+
+                    </div>
+
+
+                    <!-- CARD FOOTER -->
+
+                    <div class="history-footer">
+
+                        <div class="date-info">
+
+                            <span class="date-icon">◷</span>
+
+                            <span>
+                                Analyzed: {{ analysis[4] }}
+                            </span>
+
+                        </div>
+
+                        <span class="record-status">
+                            <span class="status-dot"></span>
+                            Analysis Saved
+                        </span>
+
+                    </div>
+
+                    </article>
+
+                    {% endfor %}
+
+            </div>
+
+
+            <!-- ================= EMPTY HISTORY ================= -->
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ◷
+                </div>
+
+                <span class="empty-label">
+                    NO RECORDS FOUND
+                </span>
+
+                <h2>No Analysis History Yet</h2>
+
+                <p>
+                    You haven't analyzed any job postings yet.
+                    Start your first analysis to see your results here.
+                </p>
+
+                <a href="/analyze" class="analyze-btn">
+                    <span>+</span>
+                    ANALYZE YOUR FIRST JOB
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="page-footer">
+
+            <span>SCAMSHIELD</span>
+
+            <p>
+                Stay Alert. Apply Smart. Stay Protected.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

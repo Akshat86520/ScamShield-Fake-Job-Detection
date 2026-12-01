@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND VIDEO -->
+
+    <video autoplay muted loop playsinline class="video-background">
+
+        <source src="{{ url_for('static', filename='videos/security.mp4') }}" type="video/mp4">
+
+    </video>
+
+    <!-- OVERLAY -->
+
+    <div class="overlay"></div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <main class="container">
+
+        <!-- BRANDING SECTION -->
+
+        <section class="brand-section">
+
+            <div class="brand">
+
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                    class="logo" alt="ScamShield Logo">
+
+                <span>SCAMSHIELD</span>
+
+            </div>
+
+
+            <div class="brand-content">
+
+                <span class="eyebrow">
+                    JOIN THE SECURITY NETWORK
+                </span>
+
+                <h1>
+                    Stay Alert.<br>
+                    Apply Smart.<br>
+                    <span>Stay Protected.</span>
+                </h1>
+
+                <p>
+                    Create your ScamShield account and take a smarter
+                    approach to identifying suspicious job opportunities.
+                </p>
+
+
+                <div class="protection-info">
+
+                    <div class="protection-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+
+                        <strong>Your Career Deserves Protection</strong>
+
+                        <small>
+                            Make informed decisions before applying for jobs.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="brand-footer">
+                © 2026 SCAMSHIELD. ALL RIGHTS RESERVED.
+            </div>
+
+        </section>
+
+
+        <!-- SIGNUP SECTION -->
+
+        <section class="login-section">
+
+            <div class="login-card signup-card">
+
+                <div class="login-header">
+
+                    <div class="login-icon">
+                        <span>✦</span>
+                    </div>
+
+                    <span class="welcome-label">
+                        GET STARTED
+                    </span>
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Register to access your ScamShield workspace.
+                    </p>
+
+                </div>
+
+
+                <!-- SIGNUP FORM -->
+
+                <form action="/signup" method="POST" id="signupForm">
+
+                    <!-- USERNAME -->
+
+                    <div class="input-group">
+
+                        <label for="username">Username</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">♙</span>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Choose a username"
+                                autocomplete="username"
+                                required
+                                minlength="3"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">♙</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                                minlength="8"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="input-group">
+
+                        <label for="confirm_password">Confirm Password</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">♙</span>
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                                minlength="8"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CREATE ACCOUNT BUTTON -->
+
+                    <button type="submit" class="login-btn">
+
+                        CREATE ACCOUNT
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+
+                <div class="login-divider">
+                    <span>ALREADY REGISTERED?</span>
+                </div>
+
+
+                <a href="/" class="register-link">
+
+                    Sign in to your account
+
+                    <span>→</span>
+
+                </a>
+
+
+                <!-- SECURITY NOTE -->
+
+                <div class="security-note">
+
+                    <span>🔒</span>
+
+                    <p>
+                        Create your account to access ScamShield.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PASSWORD VALIDATION -->
+
+    <script>
+
+        const signupForm = document.getElementById("signupForm");
+
+        const password = document.getElementById("password");
+
+        const confirmPassword = document.getElementById("confirm_password");
+
+        signupForm.addEventListener("submit", function (event) {
+
+            // Check whether both passwords match
+            if (password.value !== confirmPassword.value) {
+
+                event.preventDefault();
+
+                alert("Passwords do not match!");
+
+                confirmPassword.focus();
+
+                return;
+
+            }
+
+            // Check minimum password length
+            if (password.value.length < 8) {
+
+                event.preventDefault();
+
+                alert("Password must contain at least 8 characters.");
+
+                password.focus();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
